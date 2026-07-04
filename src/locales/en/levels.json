@@ -1,0 +1,16 @@
+{
+  "defaultLevelTitle": "What is Money?",
+  "levelIntroSubtitle": "Level intro placeholder for story setup and rewards.",
+  "storyTitle": "Story",
+  "storySubtitle": "Lottie based lesson animation will render here.",
+  "learningCardsTitle": "Learning Cards",
+  "learningCardsSubtitle": "Swipeable money and barter slides placeholder.",
+  "miniGameTitle": "Mini Game",
+  "miniGameSubtitle": "Classify each item as Barter or Money.",
+  "quizTitle": "Quiz",
+  "quizSubtitle": "Five MCQs will be loaded from the backend.",
+  "quizResultTitle": "Quiz Result",
+  "quizResultSubtitle": "Score and feedback placeholder.",
+  "levelCompleteTitle": "Level Complete",
+  "levelCompleteSubtitle": "XP, coins, badge and streak summary placeholder."
+}

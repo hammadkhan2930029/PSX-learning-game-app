@@ -1,0 +1,13 @@
+{
+  "appName": "PSX Learning Game",
+  "next": "Next",
+  "back": "Back",
+  "start": "Start",
+  "continue": "Continue",
+  "demoSession": "Use Demo Session",
+  "createDemoAccount": "Create Demo Account",
+  "xp": "{{value}} XP",
+  "language": "Language",
+  "english": "English",
+  "urdu": "Urdu"
+}

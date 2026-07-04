@@ -1,4 +1,32 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# PSX Learning Game App
+
+React Native CLI JavaScript app for learning PSX, investing and money basics through levels, lessons, mini games, quizzes, XP, coins, badges and streaks.
+
+## Current Scope
+
+- JavaScript only: `.js` and `.jsx` source files.
+- Initial scalable frontend structure.
+- React Navigation shell with auth, tabs and level stack.
+- Centralized Axios services for backend APIs.
+- Zustand stores for auth, game and progress state.
+- Colorful gamified theme tokens.
+
+Competition, live multiplayer, live progress, leaderboard, payments, real PSX data, AI mentor and push notifications are intentionally not implemented yet.
+
+## Setup
+
+```sh
+npm install
+npm start
+```
+
+For Android:
+
+```sh
+npm run android
+```
+
+Backend default URL is configured in `src/services/api.js` as `http://10.0.2.2:5000/api` for Android emulator.
 
 # Getting Started
 
