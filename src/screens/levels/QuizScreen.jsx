@@ -130,7 +130,8 @@ const QuizScreen = ({ navigation }) => {
               onPress={() => chooseOption(option)}
               className={classNames(
                 'min-h-14 flex-row items-center rounded-lg border-2 bg-white p-4',
-                isSelected ? 'border-psx-green' : 'border-gray-200',
+                isSelected && isCorrect ? 'border-psx-green' : 'border-gray-200',
+                isSelected && !isCorrect && 'border-psx-coral',
                 isSelected && isCorrect && 'bg-psx-green/10',
               )}
             >

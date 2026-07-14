@@ -17,8 +17,9 @@ import { useAuthStore } from '../../store/authStore';
 import { routes } from '../../constants/routes';
 
 const SignupScreen = ({ navigation }) => {
-    const { t } = useTranslation('auth');
+    const { t, i18n } = useTranslation('auth');
     const setSession = useAuthStore(state => state.setSession);
+    const isUrdu = i18n.language === 'ur';
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -96,22 +97,22 @@ const SignupScreen = ({ navigation }) => {
                             <MaterialCommunityIcons name="account-star" size={42} color="#10B981" />
                         </View>
 
-                        <Text className="mt-5 text-center text-3xl font-black font-black">
-                            Create Player Profile
+                        <Text className="mt-5 text-center text-3xl font-black font-black" style={{ writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                            {t('signupHeroTitle')}
                         </Text>
 
-                        <Text className="mt-2 text-center text-sm font-semibold  text-gray-500">
-                            Join PSX Learning Game and start your investing journey
+                        <Text className="mt-2 text-center text-sm font-semibold  text-gray-500" style={{ writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                            {t('signupHeroSubtitle')}
                         </Text>
                     </View>
 
                     <View className="mt-10 rounded-[32px] bg-white px-5 py-6 shadow-2xl">
                         <View className="mb-5">
-                            <Text className="text-xl font-black text-psx-ink">
-                                Sign Up
+                            <Text className="text-xl font-black text-psx-ink" style={{ textAlign: isUrdu ? 'right' : 'left', writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                {t('signupFormTitle')}
                             </Text>
-                            <Text className="mt-1 text-sm font-semibold text-gray-500">
-                                Enter your details to continue
+                            <Text className="mt-1 text-sm font-semibold text-gray-500" style={{ textAlign: isUrdu ? 'right' : 'left', writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                {t('signupFormSubtitle')}
                             </Text>
                         </View>
 
@@ -186,13 +187,13 @@ const SignupScreen = ({ navigation }) => {
                             </View>
                         </View>
 
-                        <View className="mt-6 flex-row items-center justify-center">
-                            <Text className="text-sm font-semibold text-gray-500">
-                                Already have an account?
+                        <View className="mt-6 flex-row items-center justify-center" style={{ flexDirection: isUrdu ? 'row-reverse' : 'row' }}>
+                            <Text className="text-sm font-semibold text-gray-500" style={{ writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                {t('alreadyHaveAccount')}
                             </Text>
                             <Pressable onPress={() => navigation.navigate(routes.login)}>
-                                <Text className="ml-1 text-sm font-black text-psx-green">
-                                    Login
+                                <Text className="ml-1 text-sm font-black text-psx-green" style={{ marginLeft: isUrdu ? 0 : 4, marginRight: isUrdu ? 4 : 0, writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                    {t('login')}
                                 </Text>
                             </Pressable>
                         </View>

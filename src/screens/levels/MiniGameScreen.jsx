@@ -295,8 +295,8 @@ const DraggableMiniGameItem = ({ item, onDrop }) => {
 
 const styles = StyleSheet.create({
     draggableCard: {
+        height: 112,
         marginBottom: 8,
-        minHeight: 94,
     },
     draggingCard: {
         elevation: 12,
@@ -314,6 +314,7 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     itemsGrid: {
+        alignContent: 'flex-start',
         paddingBottom: 8,
     },
 });

@@ -10,10 +10,13 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AppButton from '../../components/common/AppButton';
 
 const ForgotPasswordScreen = ({ navigation }) => {
+    const { t, i18n } = useTranslation('auth');
+    const isUrdu = i18n.language === 'ur';
     const circleOneAnim = useRef(new Animated.Value(0)).current;
     const circleTwoAnim = useRef(new Animated.Value(0)).current;
 
@@ -88,22 +91,22 @@ const ForgotPasswordScreen = ({ navigation }) => {
                             <MaterialCommunityIcons name="lock-reset" size={42} color="#10B981" />
                         </View>
 
-                        <Text className="mt-5 text-center text-3xl font-black">
-                            Forgot Password?
+                        <Text className="mt-5 text-center text-3xl font-black" style={{ writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                            {t('forgotPasswordTitle')}
                         </Text>
 
-                        <Text className="mt-2 text-center text-sm font-semibold text-gray-500">
-                            Enter your email or phone to reset your password
+                        <Text className="mt-2 text-center text-sm font-semibold text-gray-500" style={{ writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                            {t('forgotPasswordSubtitle')}
                         </Text>
                     </View>
 
                     <View className="mt-10 rounded-[32px] bg-white px-5 py-6 shadow-2xl">
                         <View className="mb-5">
-                            <Text className="text-xl font-black text-psx-ink">
-                                Reset Password
+                            <Text className="text-xl font-black text-psx-ink" style={{ textAlign: isUrdu ? 'right' : 'left', writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                {t('resetPasswordTitle')}
                             </Text>
-                            <Text className="mt-1 text-sm font-semibold text-gray-500">
-                                We will send you a recovery code
+                            <Text className="mt-1 text-sm font-semibold text-gray-500" style={{ textAlign: isUrdu ? 'right' : 'left', writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                {t('resetPasswordSubtitle')}
                             </Text>
                         </View>
 
@@ -121,7 +124,7 @@ const ForgotPasswordScreen = ({ navigation }) => {
 
                             <View className="mt-3">
                                 <AppButton
-                                    label="Send Reset Code"
+                                    label={t('sendResetCode')}
                                     onPress={() => navigation.goBack()}
                                     variant="green"
                                     className="bg-psx-purple"
@@ -129,13 +132,13 @@ const ForgotPasswordScreen = ({ navigation }) => {
                             </View>
                         </View>
 
-                        <View className="mt-6 flex-row items-center justify-center">
-                            <Text className="text-sm font-semibold text-gray-500">
-                                Remember your password?
+                        <View className="mt-6 flex-row items-center justify-center" style={{ flexDirection: isUrdu ? 'row-reverse' : 'row' }}>
+                            <Text className="text-sm font-semibold text-gray-500" style={{ writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                {t('rememberPassword')}
                             </Text>
                             <Pressable onPress={() => navigation.goBack()}>
-                                <Text className="ml-1 text-sm font-black text-psx-green">
-                                    Login
+                                <Text className="ml-1 text-sm font-black text-psx-green" style={{ marginLeft: isUrdu ? 0 : 4, marginRight: isUrdu ? 4 : 0, writingDirection: isUrdu ? 'rtl' : 'ltr' }}>
+                                    {t('login')}
                                 </Text>
                             </Pressable>
                         </View>

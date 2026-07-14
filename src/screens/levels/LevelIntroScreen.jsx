@@ -253,11 +253,15 @@
 
 import React from 'react';
 import { Image, ImageBackground, Pressable, ScrollView, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AppText from '../../components/common/AppText';
 import AppImages from '../../constants/appImages';
 
 const LevelIntroScreen = ({ navigation }) => {
+    const { i18n } = useTranslation();
+    const isUrdu = i18n.language === 'ur';
+
     return (
         <View className="flex-1 bg-[#F8F3E8]">
             <ImageBackground
@@ -312,7 +316,7 @@ const LevelIntroScreen = ({ navigation }) => {
                         </View>
 
                         <AppText className="mt-1 text-center text-2xl font-extrabold text-[#0F172A]">
-                            What is Money?
+                            {isUrdu ? 'پیسہ کیا ہے؟' : 'What is Money?'}
                         </AppText>
 
                         {/* Character Area */}
@@ -347,18 +351,19 @@ const LevelIntroScreen = ({ navigation }) => {
                         {/* Mission Card */}
                         <View className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
                             <AppText className="text-xs font-extrabold uppercase text-[#475569]">
-                                Mission
+                                {isUrdu ? 'مشن' : 'Mission'}
                             </AppText>
                             <AppText className="mt-1 text-sm font-semibold leading-5 text-[#111827]">
-                                Aaj aap seekhenge ke money kya hota hai, log paisy kyun use karte hain aur
-                                yeh humari zindagi mein kitna important hai.
+                                {isUrdu
+                                    ? 'آج آپ سیکھیں گے کہ پیسہ کیا ہوتا ہے، لوگ پیسہ کیوں استعمال کرتے ہیں اور یہ ہماری زندگی میں کتنا اہم ہے۔'
+                                    : 'Today you will learn what money is, why people use it and why it matters in daily life.'}
                             </AppText>
                         </View>
 
                         {/* Reward Card */}
                         <View className="mt-3 rounded-2xl bg-[#FFF8EE] p-4 shadow-sm">
                             <AppText className="text-xs font-extrabold uppercase text-[#475569]">
-                                Reward
+                                {isUrdu ? 'انعام' : 'Reward'}
                             </AppText>
 
                             <View className="mt-2 flex-row items-center">
@@ -369,12 +374,14 @@ const LevelIntroScreen = ({ navigation }) => {
 
                                 <View className="flex-row items-center">
                                     <Image source={AppImages.coin} className="mr-1 h-5 w-5" resizeMode="contain" />
-                                    <AppText className="font-extrabold text-[#111827]">+20 Coins</AppText>
+                                    <AppText className="font-extrabold text-[#111827]">
+                                        {isUrdu ? '+20 کوائنز' : '+20 Coins'}
+                                    </AppText>
                                 </View>
                             </View>
 
                             <AppText className="mt-2 text-xs font-bold text-[#475569]">
-                                Beginner Badge Progress
+                                {isUrdu ? 'بگنر بیج پروگریس' : 'Beginner Badge Progress'}
                             </AppText>
                         </View>
 

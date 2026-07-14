@@ -45,11 +45,13 @@ import yellowDollarCoin from '../assets/images/yellow dollar coin.png';
 import yellowStarPng from '../assets/images/yellow star png.png';
 import fishRice from '../assets/images/fishRice.png';
 import goatWheat from '../assets/images/goatWheat.png';
+import splashLogo from '../assets/logo/splashLogo.png';
 
 
 export const AppImages = {
   fishRice,
   goatWheat,
+  splashLogo,
   badge,
   badgePngBlue,
   barter,

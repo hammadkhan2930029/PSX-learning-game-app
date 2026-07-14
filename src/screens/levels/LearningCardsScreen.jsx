@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Image, Pressable, SafeAreaView, View } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AppText from '../../components/common/AppText';
 import { levelOneData } from '../../data/levelOneData';
@@ -10,13 +9,9 @@ import AudioManager from '../../services/audioManager';
 import { useBackgroundMusic } from '../../hooks/useBackgroundMusic';
 
 const LearningCardsScreen = ({ navigation }) => {
-  const { i18n } = useTranslation();
   const [index, setIndex] = useState(0);
   const card = levelOneData.learningCards[index];
   const isLast = index === levelOneData.learningCards.length - 1;
-  const buttonLabel = isLast
-    ? (i18n.language === 'ur' ? '\u06a9\u06be\u06cc\u0644 \u0634\u0631\u0648\u0639' : 'Start Game')
-    : (i18n.language === 'ur' ? '\u0627\u06af\u0644\u0627' : 'Next');
   const cardAnim = useRef(new Animated.Value(1)).current;
   useBackgroundMusic('learning');
 
@@ -47,6 +42,11 @@ const LearningCardsScreen = ({ navigation }) => {
     }
 
     setIndex(current => current + 1);
+  };
+
+  const goPrevious = () => {
+    AudioManager.playSound('tap');
+    setIndex(current => current - 1);
   };
 
   const selectCard = dotIndex => {
@@ -81,36 +81,12 @@ const LearningCardsScreen = ({ navigation }) => {
 
         <View className="h-9 w-9" />
       </View>
-      <View className="flex-1 overflow-hidden rounded-2xl border border-gray-200 bg-white  p-2 shadow-lg">
-        {/* <View className="min-h-12 flex-row items-start">
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => navigation.goBack()}
-            className="h-9 w-9 items-start justify-center"
-          >
-            <MaterialCommunityIcons name="chevron-left" size={28} color="#18212F" />
-          </Pressable>
+      <View className="h-[640px] overflow-hidden rounded-2xl border border-gray-200 bg-white  p-2 shadow-lg">
 
-          <View className="flex-1 items-center pt-1">
-            <AppText className="text-xs font-black text-psx-ink">
-              {index + 1} / {levelOneData.learningCards.length}
-            </AppText>
-            <View className="mt-2 h-1 w-32 overflow-hidden rounded-full bg-gray-200">
-              <View
-                className="h-full rounded-full bg-psx-green"
-                style={{
-                  width: `${((index + 1) / levelOneData.learningCards.length) * 100}%`,
-                }}
-              />
-            </View>
-          </View>
 
-          <View className="h-9 w-9" />
-        </View> */}
-
-        <View className="flex-1 justify-center">
+        <View className="flex-1 justify-center ">
           <Animated.View
-            className="min-h-[440px] items-center justify-center rounded-xl bg-psx-green/40 px-6 py-8 "
+            className="min-h-[480px] items-center justify-center rounded-xl bg-psx-green/40 px-6 py-8"
             style={cardAnimatedStyle}
           >
             <AppText
@@ -120,7 +96,7 @@ const LearningCardsScreen = ({ navigation }) => {
               className="max-w-[280px] text-xl leading-7 text-psx-ink"
             />
 
-            <View className="mt-8 h-48 w-64 items-center justify-center">
+            <View className="mt-8 h-[220px] w-[100%] items-center justify-center ">
               {card.image ? (
                 <Image
                   source={card.image}
@@ -137,29 +113,45 @@ const LearningCardsScreen = ({ navigation }) => {
         </View>
 
         <View className="pb-1">
-          <View className="mb-6 flex-row justify-center gap-3">
-            {levelOneData.learningCards.map((item, dotIndex) => (
-              <Pressable
-                accessibilityRole="button"
-                key={item.text.en}
-                onPress={() => selectCard(dotIndex)}
-                className={classNames(
-                  'h-2.5 w-2.5 rounded-full',
-                  dotIndex === index ? 'bg-psx-purple' : 'bg-gray-300',
-                )}
-              />
-            ))}
-          </View>
+          <View className="flex-row items-center justify-between">
+            <Pressable
+              accessibilityRole="button"
+              disabled={index === 0}
+              onPress={goPrevious}
+              className={classNames(
+                'h-14 w-14 items-center justify-center rounded-full bg-psx-purple',
+                index === 0 && 'opacity-30',
+              )}
+            >
+              <MaterialCommunityIcons name="chevron-left" size={34} color="white" />
+            </Pressable>
 
-          <Pressable
-            accessibilityRole="button"
-            onPress={goNext}
-            className="min-h-14 flex-row items-center justify-center rounded-lg bg-psx-purple px-6 shadow-lg"
-          >
-            <AppText className="text-base font-black text-white">
-              {buttonLabel}
-            </AppText>
-          </Pressable>
+            <View className="flex-row gap-2">
+              {levelOneData.learningCards.map((item, dotIndex) => (
+                <Pressable
+                  accessibilityRole="button"
+                  key={item.text.en}
+                  onPress={() => selectCard(dotIndex)}
+                  className={classNames(
+                    'h-3 rounded-full',
+                    dotIndex === index ? 'w-8 bg-psx-green' : 'w-3 bg-gray-300',
+                  )}
+                />
+              ))}
+            </View>
+
+            <Pressable
+              accessibilityRole="button"
+              onPress={goNext}
+              className="h-14 w-14 items-center justify-center rounded-full bg-psx-green"
+            >
+              <MaterialCommunityIcons
+                name={isLast ? 'check' : 'chevron-right'}
+                size={isLast ? 28 : 34}
+                color="white"
+              />
+            </Pressable>
+          </View>
         </View>
       </View>
     </SafeAreaView>

@@ -184,115 +184,116 @@
 
 // export default QuizResultScreen;
 import React from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Image, Pressable, View, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AppText from '../../components/common/AppText';
 import AppImages from '../../constants/appImages';
+import { levelOneData } from '../../data/levelOneData';
+import { routes } from '../../constants/routes';
 
-const QuizResultScreen = ({ navigation }) => {
+const QuizResultScreen = ({ navigation, route }) => {
+  const { i18n } = useTranslation();
+  const score = route.params?.score ?? 0;
+  const total = levelOneData.quiz.length;
+  const isUrdu = i18n.language === 'ur';
+
   return (
-    <View className="flex-1 items-center justify-center bg-psx-darkPurple px-4">
-      <View className="w-full rounded-[28px] bg-psx-darkPurple px-5 py-7 shadow-lg">
-        <AppText className="text-center text-3xl font-extrabold text-white">
-          Great Job!
-        </AppText>
+    <View className="flex-1 items-center justify-center bg-psx-darkPurple px-4 py-5">
+      <View className="w-full   px-5 py-7 ">
+        <Text className="text-center text-2xl font-extrabold text-psx-green text-white p-1">
+          {isUrdu ? 'لیول 1' : 'Level 1'}
+        </Text>
+        <Text className="text-center text-2xl font-extrabold text-psx-green text-white p-1">
+          {isUrdu ? 'مکمل!' : 'Completed!'}
+        </Text>
 
-        {/* Trophy */}
-        <View className="mt-3 items-center">
+        <View className="mt-6 items-center">
           <Image
             source={AppImages.cup}
             resizeMode="contain"
-            className="h-36 w-36"
+            className="h-52 w-52"
           />
         </View>
 
-        {/* Score Card */}
-        <View className="mx-auto mt-3 w-40 rounded-2xl bg-white px-4 py-4">
-          <AppText className="text-center text-xs font-extrabold text-[#111827]">
-            Your Score
-          </AppText>
+        <Text className="text-center text-2xl font-extrabold text-psx-green text-white mt-5">
+          {isUrdu ? 'آپ نے حاصل کیا' : 'You Earned'}
+        </Text>
+        <View className="mt-3 flex-row items-center justify-center gap-4">
 
-          <View className="mt-1 flex-row items-center justify-center">
-            <AppText className="text-3xl font-extrabold text-[#21115E]">
-              4
-            </AppText>
-            <AppText className="text-3xl font-extrabold text-[#22B866]">
-              {' '} / 5
-            </AppText>
-          </View>
+          <Text className="mt-5 text-center text-base font-extrabold text-psx-gold">
+            {isUrdu ? 'اسکور' : 'Score'}: {score} / {total}
+          </Text>
         </View>
 
-        {/* Reward Box */}
-        <View className="mt-5 rounded-3xl bg-[#371678] px-5 py-5">
-          <View className="flex-row justify-between">
-            <View className="w-[48%]">
-              <View className="mb-2 flex-row items-center">
+        <View className="mt-3 rounded-3xl bg-white px-5 py-5 shadow-lg">
+          <View className="flex-row items-center">
+            <View className="flex-1 items-center">
+              <View className="flex-row items-center">
                 <Image
                   source={AppImages.star}
                   resizeMode="contain"
-                  className="mr-2 h-5 w-5"
+                  className="mr-2 h-8 w-8"
                 />
-                <AppText className="text-xs font-bold text-white/70">
-                  XP Earned
+                <AppText className="text-xl font-extrabold text-psx-ink">
+                  {isUrdu ? 'ایکس پی' : 'XP'}
                 </AppText>
               </View>
-
-              <View className="flex-row items-center">
+              <View className="mt-4 flex-row items-center">
                 <Image
                   source={AppImages.yellowStarPng}
                   resizeMode="contain"
-                  className="mr-2 h-7 w-7"
+                  className="mr-2 h-12 w-12"
                 />
-                <AppText className="text-3xl font-extrabold text-white">
-                  50
+                <AppText className="text-5xl font-extrabold text-psx-ink">
+                  +{levelOneData.rewards.xp}
                 </AppText>
               </View>
             </View>
 
-            <View className="w-[48%]">
-              <View className="mb-2 flex-row items-center">
+            <View className="mx-4 h-28 w-px bg-gray-200" />
+
+            <View className="flex-1 items-center">
+              <View className="flex-row items-center">
                 <Image
                   source={AppImages.coin}
                   resizeMode="contain"
-                  className="mr-2 h-5 w-5"
+                  className="mr-2 h-8 w-8"
                 />
-                <AppText className="text-xs font-bold text-white/70">
-                  Coins Earned
+                <AppText className="text-xl font-extrabold text-psx-ink">
+                  {isUrdu ? 'کوائنز' : 'Coins'}
                 </AppText>
               </View>
-
-              <View className="flex-row items-center">
+              <View className="mt-4 flex-row items-center">
                 <Image
                   source={AppImages.yellowDollarCoin}
                   resizeMode="contain"
-                  className="mr-2 h-7 w-7"
+                  className="mr-2 h-12 w-12"
                 />
-                <AppText className="text-3xl font-extrabold text-white">
-                  20
+                <AppText className="text-5xl font-extrabold text-psx-ink">
+                  +{levelOneData.rewards.coins}
                 </AppText>
               </View>
             </View>
           </View>
         </View>
 
-        {/* Buttons */}
-        <View className="mt-7 flex-row gap-4">
+
+
+        <View className="mt-6 flex-row items-center gap-4">
           <Pressable
-            onPress={() => navigation?.goBack()}
-            className="h-14 flex-1 items-center justify-center rounded-xl bg-[#9B5BFF]"
+            accessibilityRole="button"
+            onPress={() => navigation?.navigate(routes.levelComplete)}
+            className="h-16 flex-1 items-center justify-center rounded-2xl bg-psx-green shadow-lg"
           >
-            <AppText className="text-base font-extrabold text-white">
-              Retry Quiz
+            <AppText className="text-2xl font-extrabold text-white">
+              {isUrdu ? 'جاری رکھیں' : 'Continue'}
             </AppText>
           </Pressable>
 
-          <Pressable
-            onPress={() => navigation?.navigate('LevelIntro')}
-            className="h-14 flex-1 items-center justify-center rounded-xl bg-[#25B85C]"
-          >
-            <AppText className="text-base font-extrabold text-white">
-              Next Level
-            </AppText>
-          </Pressable>
+          <View className="h-16 w-16 items-center justify-center rounded-full bg-white shadow-lg">
+            <MaterialCommunityIcons name="share-variant" size={30} color="#00A86B" />
+          </View>
         </View>
       </View>
     </View>

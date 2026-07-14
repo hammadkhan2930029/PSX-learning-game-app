@@ -83,13 +83,13 @@ const LoginScreen = ({ navigation }) => {
         <Text className="text-3xl font-black">Welcome Back!</Text>
         <Text className="text-3xl text-black mt-3">خوش آمدید!</Text>
       </View>
-      <View className="mt-10 flex-row rounded-lg ">
+      <View className="mt-10 flex-row gap-2 rounded-xl ">
         {['login', 'signup'].map(item => (
           <Pressable
             accessibilityRole="button"
             key={item}
             onPress={() => (item === 'signup' ? navigation.navigate(routes.signup) : setMode(item))}
-            className={classNames('flex-1 items-center rounded-md py-3 shadow-xl ', mode === item ? 'bg-psx-green' : 'bg-white')}
+            className={classNames('flex-1 items-center rounded-xl py-4 shadow-xl ', mode === item ? 'bg-psx-green' : 'bg-white')}
           >
             <Text className={classNames('font-black text-lg', mode === item ? 'text-white' : 'text-psx-ink')}>
               {item === 'login' ? t('login') : t('signup')}
